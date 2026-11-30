@@ -11,138 +11,142 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every alphabet size $q\ge 2$, we determine the largest number of
-length-eight words whose nonempty proper prefixes are disjoint from their
-suffixes. The maximum is $\max_{1\le a<q}a^7(q-a)$ except at
-$q=2,3,4,5,6,12,13,20$. The least alphabet threshold is $21$.
-After fixing the first two partition sizes, the remaining optimization
-reduces to maximizing quadratics on integer intervals and on their two
-parity classes.
+We determine the maximum size $S_8(q)$ of a length-eight non-overlapping
+code over every alphabet of size $q\ge2$. The bound
+$B_8(q)=\max_{1\le a<q}a^7(q-a)$ is exact except at
+$q\in\{2,3,4,5,6,12,13,20\}$, so the least alphabet threshold is
+$q_0(8)=21$. Fixing the first two partition sizes reduces the remaining
+optimization to maximizing quadratics on integer intervals and on their
+two parity classes.
 \end{abstract}
 
-\section{The maximum}
-A non-overlapping code of length $n$ over a $q$-letter alphabet is a
-set of words in which no nonempty proper prefix of any codeword equals
-a suffix of any codeword, including itself. Write $S_n(q)$ for the
-largest possible size. Splitting the alphabet into two sets $I,J$
-gives the non-overlapping code $I^7J$ of length eight. Its best size is
+\section{Introduction}
+A code of length $n$ over a $q$-letter alphabet is \emph{non-overlapping}
+if no nonempty proper prefix of any codeword equals a suffix of any
+codeword (possibly the same word), and we write $S_n(q)$ for the maximum
+size of such a code. Partitioning the alphabet into two sets $I$ and $J$
+produces the length-eight non-overlapping code $I^7J$, whose best size is
 $B_8(q)=\max_{1\le a<q}a^7(q-a)$.
 
-\begin{theorem}
-For every integer $q\ge2$ outside Table~\ref{tab:result},
-$S_8(q)=B_8(q)$. The least integer $q_0(8)$ from which equality holds for
-all alphabets is $21$.
+\begin{theorem}\label{thm:eight}
+For every integer $q\ge2$ not listed in Table~\ref{tab:result},
+$S_8(q)=B_8(q)$. In particular, the least alphabet threshold is
+$q_0(8)=21$.
 \end{theorem}
-\begin{table}[h]
+
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{r r r l}\toprule
-$q$&$B_8(q)$&$S_8(q)$&Maximizing $(\ell_1,\ldots,\ell_7)$\\\midrule
-2&1&8&$(1,0,1,1,0,3,0)$\\
-3&128&247&$(2,1,1,0,0,0,0)$\\
-4&2\,187&2\,753&$(3,2,0,0,0,0,0)$\\
-5&16\,384&17\,711&$(4,1,0,0,0,0,0)$\\
-6&78\,125&79\,244&$(5,1,0,0,0,0,0)$\\
-12&20\,000\,000&20\,315\,879&$(10,3,0,0,0,0,0)$\\
-13&38\,974\,342&39\,104\,984&$(11,2,0,0,0,0,0)$\\
-20&1\,231\,016\,019&1\,232\,802\,264&$(17,3,0,0,0,0,0)$\\\bottomrule
+\caption{Exceptional alphabet sizes $q$ for length $8$ (where $S_8(q)>B_8(q)$), with maximizing left-part sizes.}\label{tab:result}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $B_8(q)$ & $S_8(q)$ & $(\ell_1,\ldots,\ell_7)$\\
+\midrule
+$2$  & $1$                 & $8$                 & $(1,0,1,1,0,3,0)$\\
+$3$  & $128$               & $247$               & $(2,1,1,0,0,0,0)$\\
+$4$  & $2{,}187$           & $2{,}753$           & $(3,2,0,0,0,0,0)$\\
+$5$  & $16{,}384$          & $17{,}711$          & $(4,1,0,0,0,0,0)$\\
+$6$  & $78{,}125$          & $79{,}244$          & $(5,1,0,0,0,0,0)$\\
+$12$ & $20{,}000{,}000$    & $20{,}315{,}879$    & $(10,3,0,0,0,0,0)$\\
+$13$ & $38{,}974{,}342$    & $39{,}104{,}984$    & $(11,2,0,0,0,0,0)$\\
+$20$ & $1{,}231{,}016{,}019$ & $1{,}232{,}802{,}264$ & $(17,3,0,0,0,0,0)$\\
+\bottomrule
 \end{tabular}
-\caption{Every alphabet for which $I^7J$ falls short.}\label{tab:result}
 \end{table}
 
-Stanovnik, Mo\v{s}kon and Mraz computed the entries $q=2,\ldots,6$
-\cite[Table 1]{smm}. Chee proved that for every length there is an
-alphabet threshold and asked for its least value and the exceptional
-alphabets \cite[Section IV]{chee}. Wu and Peng determined all maxima
-at lengths five and six and proved a finite upper bound for the threshold
-at any length \cite{wp}.
+Stanovnik, Mo\v{s}kon, and Mraz computed the values for
+$2\le q\le6$~\cite[Table~1]{smm}. Chee proved that an alphabet threshold
+exists for every length and asked for its least value and the exceptional
+alphabets~\cite[Section~IV]{chee}, while Wu and Peng determined all
+maxima for lengths five and six and proved a finite upper bound on
+$q_0(n)$ for all $n$~\cite{wp}.
 
 \section{Eliminating the upper partition levels}
-We use the partition characterization of Stanovnik, Mo\v{s}kon and
-Mraz \cite[Theorems 3 and 6 and Proposition 7]{smm}; see also
-Chee \cite[Proposition II.2]{chee}. Split the alphabet as
-$W_1=L_1\sqcup R_1$. Form disjoint unions
-$W_i=\bigsqcup_{j=1}^{i-1} L_jR_{i-j}$ for $2\le i\le8$ and
-choose $W_i=L_i\sqcup R_i$ whenever $i<8$. Each resulting $W_8$ is
-non-overlapping. Some partition gives a maximum code, and every admissible
-sequence of cardinalities can be realized by choosing arbitrary subsets of
-the prescribed sizes. Thus $S_8(q)$ is the maximum of
+We use the nested partition characterization of Stanovnik, Mo\v{s}kon,
+and Mraz~\cite[Theorems~3 and~6, Proposition~7]{smm} (see also
+Chee~\cite[Proposition~II.2]{chee}). Starting from an alphabet partition
+$W_1=L_1\sqcup R_1$, form the disjoint unions
+$W_i=\bigsqcup_{j=1}^{i-1}L_jR_{i-j}$ for $2\le i\le8$ and choose
+$W_i=L_i\sqcup R_i$ for each $i<8$. Every resulting $W_8$ is
+non-overlapping, some partition attains $S_8(q)$, and every admissible
+sequence of integer cardinalities is realized by taking arbitrary subsets
+of the prescribed sizes. Thus $S_8(q)$ is the maximum of $w_8$ over
+integer sequences satisfying
 \begin{equation}\label{eq:rec}
  w_1=q,\qquad w_i=\sum_{j=1}^{i-1}\ell_jr_{i-j}\quad(2\le i\le8),
- \qquad r_i=w_i-\ell_i,\quad 0\le\ell_i\le w_i\quad(i<8),
+ \qquad r_i=w_i-\ell_i,\quad 0\le\ell_i\le w_i\quad(i<8).
 \end{equation}
-with objective $w_8$, over the integer splits.
-Reversal interchanges the left and right sides, so we may assume
-$a=\ell_1\ge b=r_1>0$. Fix $x=\ell_2$ and write
+By word reversal, we may assume $a=\ell_1\ge b=r_1>0$. Fix $x=\ell_2$
+and set
 \[
  y=ab-x,\quad z=ay+bx,\quad u=\ell_3,\quad v=z-u,\quad
  W=w_4=a(z-u)+bu+xy,\quad h=\ell_4 .
 \]
-The remaining choices at levels three and four range over
-$0\le u\le z$ and $0\le h\le W$.
+The remaining choices at levels three and four satisfy $0\le u\le z$ and
+$0\le h\le W$.
 
-The contribution from level seven is $ar_7+b\ell_7$, so we may take
-$\ell_7=0$. Substitution of $r_7=w_7$ in \eqref{eq:rec} gives
+Level seven contributes $ar_7+b\ell_7$, so we may take $\ell_7=0$ and
+$r_7=w_7$. Substituting $w_7$ into \eqref{eq:rec} gives
 \begin{align*}
  w_8={}&(a^2+x)r_6+(ab+y)\ell_6+
        (ax+u)r_5+(ay+v)\ell_5\\
       &{}+au\,r_4+av\,\ell_4+\ell_4r_4 .
 \end{align*}
-The first two terms have maximum $T w_6$ for
-$T=\max(a^2+x,ab+y)$. Substituting $w_6$ makes the coefficients of
-$r_5,\ell_5$ respectively $a(T+x)+u$ and $bT+ay+v$. Their larger value,
-denoted $H$, is the coefficient of $w_5$. Substituting $w_5$ once more
-leaves the objective
+The first two terms are maximized at $Tw_6$, where
+$T=\max(a^2+x,ab+y)$. Substituting $w_6$ yields coefficients
+$a(T+x)+u$ and $bT+ay+v$ for $r_5$ and $\ell_5$, respectively; denoting
+their maximum by $H$ and substituting $Hw_5$ leaves the objective
 \begin{equation}\label{eq:size}
- R W+F+h(D-h),
+ RW+F+h(D-h),
 \end{equation}
 where
 \[
  R=aH+Tx+au,\quad L=bH+Ty+av,\quad
  D=W+L-R,\quad F=Tuv+H(xv+yu).
 \]
-These maximizations can all be attained simultaneously. Place all of level
-6 on the side with coefficient $T$, and all of level 5 on the side with
-coefficient $H$. The term $h(W-h)$ from level four is the only quadratic
-product involving $h$.
+These reductions are attained simultaneously by placing all of level six
+on the side with coefficient $T$ and all of level five on the side with
+coefficient $H$. The term $h(W-h)$ from level four is the sole quadratic
+term in $h$.
 
 \section{The finite calculation}
 For fixed $a,b,x$, the two affine expressions defining $H$ split $[0,z]$
-into at most two intervals. On each, $R,L,D,W$ are affine in $u$ and
-$F$ is quadratic. Completing the square in \eqref{eq:size} gives the
-following optimized values.
+into at most two subintervals. On each subinterval, $R,L,D,W$ are affine
+in $u$ and $F$ is quadratic. Completing the square in \eqref{eq:size}
+gives the maximum over $0\le h\le W$:
 \[
-\begin{array}{c|c|l}
-\text{Range}&\text{Maximizing }h&\text{Value as a function of }u\\ \hline
-D\le0&0& RW+F\\
-D\ge2W&W& LW+F\\
-0\le D\le 2W&\lfloor D/2\rfloor& RW+F+\lfloor D^2/4\rfloor .
+\begin{array}{c@{\qquad}c@{\qquad}l}
+\text{Range} & \text{Maximizing }h & \text{Value as a function of }u\\ \hline
+D\le0 & 0 & RW+F\\
+D\ge2W & W & LW+F\\
+0\le D\le 2W & \lfloor D/2\rfloor & RW+F+\lfloor D^2/4\rfloor .
 \end{array}
 \]
-Each range is an interval because its defining inequalities are affine.
-In the third row $D$ is an integer affine function of $u$, so $D^2$
-has constant remainder modulo four on each parity of $u$.
-Every row thus requires a quadratic maximum on one or two arithmetic
-progressions. For a quadratic $A u^2+B u+C$ on
-$u=s,s+j,\ldots,s+jk$, if $A\ge0$ examine the endpoints. If $A<0$,
-evaluate at $s+jr$, where
+Because the defining inequalities are affine, each range is an interval
+in $u$. In the third row, $D$ is an integer affine function of $u$, so
+$D^2\bmod 4$ is constant on each parity class of $u$. Every row
+therefore reduces to maximizing a quadratic $Au^2+Bu+C$ on one or two
+arithmetic progressions $u=s+jr$ ($0\le r\le k$). If $A\ge0$, the maximum
+is attained at an endpoint $r\in\{0,k\}$; if $A<0$, it is attained at
+$s+jr$ with
 \[
  r=\min\left(k,\max\left(0,
- \left\lfloor\frac{B+2As-Aj}{-2Aj}\right\rfloor\right)\right).
+ \left\lfloor\frac{B+2As-Aj}{-2Aj}\right\rfloor\right)\right),
 \]
-This is the nearest feasible progression index to the real vertex.
-It handles ties, degenerate intervals and linear polynomials with
+the nearest feasible index to the real vertex. Together, the two cases
+handle ties, degenerate intervals, and linear polynomials in exact
 integer arithmetic.
 
-Chee's skew bound gives $w_8\le B_8(q)$ whenever $7a\ge6q$
-\cite[Theorem III.2]{chee}. Wu and Peng prove $S_8(q)=B_8(q)$ for
-$q\ge4\cdot8\cdot7=224$. For $q\ge16$, their Lemma 4 bounds the normalized
-size of an optimal moderate partition ($7a<6q$) by
+Chee's skew-partition bound gives $w_8\le B_8(q)$ whenever
+$7a\ge6q$~\cite[Theorem~III.2]{chee}, and Wu and Peng proved
+$S_8(q)=B_8(q)$ for $q\ge4\cdot8\cdot7=224$~\cite{wp}. Moreover, for
+$q\ge16$, Wu and Peng's Lemma~4 bounds the normalized size of any
+moderate optimal partition ($7a<6q$) by
 \[
- D_*=\frac{7^7}{8^8}-\frac{1}{96\cdot8\cdot7^2}.
+ D_*=\frac{7^7}{8^8}-\frac{1}{96\cdot8\cdot7^2},
 \]
-Therefore an alphabet with $B_8(q)>q^8D_*$ cannot be exceptional. All
-comparisons in the following pseudocode are exact.
+so any alphabet satisfying $B_8(q)>q^8D_*$ cannot be exceptional. All
+comparisons in the following pseudocode are exact:
 \begin{quote}\small\ttfamily
 for q = 2,...,223:\\
 \hspace*{1em}B = max\{a\^{}7*(q-a) for 1 <= a < q\}\\
@@ -157,19 +161,25 @@ for q = 2,...,223:\\
 \hspace*{4em}best = max(best, computed maximum)\\
 \hspace*{1em}if best > B: record (q,best)
 \end{quote}
-The strict comparison with $D_*$ leaves 64 alphabet sizes, the largest
-being $124$. Across them the loop processes 1,108,462 lower pairs $(a,x)$.
-It returns the eight strict improvements in Table~\ref{tab:result}.
-Substitution of the listed witnesses in \eqref{eq:rec} independently gives
-their displayed sizes. The largest exception is $20$, proving the theorem.
+The filter $B_8(q)\le q^8D_*$ leaves $64$ alphabet sizes, the largest
+being $124$, and the loop inspects $1{,}108{,}462$ pairs $(a,x)$. It
+returns precisely the eight exceptions in Table~\ref{tab:result}, whose
+displayed sizes are confirmed independently by substituting the listed
+witnesses into \eqref{eq:rec}. Since $20$ is the largest exception,
+$q_0(8)=21$, completing the proof of Theorem~\ref{thm:eight}.
+
+\paragraph{Reproducibility.}
+The accompanying script \texttt{verify.py} evaluates the piecewise
+quadratics in exact integer arithmetic, while \texttt{crosscheck.py}
+exhaustively tabulates every $(u,h)$ and all eight upper-level endpoint
+assignments for $q\le5$ and performs dense scans in $u$ for sixteen
+additional lower splits.
 
 \section*{Acknowledgments}
-The accompanying Python verifier evaluates the piecewise quadratics with
-integer arithmetic. A second program tabulates every $u,h$ and all eight
-upper-level endpoint assignments for $q\le5$ and performs dense scans
-in $u$ for sixteen additional lower splits. Naoki Yoshida initiated and
-publishes the project. OpenAI Codex developed the reduction, verification
-programs and manuscript.
+Naoki Yoshida initiated and publishes this project under the GitHub
+handle \texttt{Crazykimwipe}. OpenAI Codex developed the reduction,
+verification programs, and initial manuscript, and Gemini assisted with
+editorial review and copyediting.
 
 \begin{thebibliography}{9}\small
 \bibitem{smm} L. Stanovnik, M. Mo\v{s}kon and M. Mraz, In search of
