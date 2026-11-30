@@ -1,6 +1,6 @@
 # 何文字あれば、いちばん単純な非重複符号が最適になるか
 
-[閾値の論文](threshold.pdf) · [長さ7の独立ノート](length-seven/length-seven.pdf) · [長さ8の独立ノート](length-eight/length-eight.pdf) · [English](README.md)
+[閾値の論文](threshold.pdf) · [この版の DOI](https://doi.org/10.5281/zenodo.24690071) · [長さ7の独立ノート](length-seven/length-seven.pdf) · [長さ8の独立ノート](length-eight/length-eight.pdf) · [English](README.md)
 
 使う文字を二つの集合 $I,J$ に分けます。先頭から $n-1$ 文字を $I$ から、最後の1文字を $J$ から取ると、ある符号語の先頭部分が、どの符号語の末尾部分とも一致しません。この単純な作り方で、可能な符号語数の最大にいつ届くでしょうか。
 

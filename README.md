@@ -1,6 +1,6 @@
 # The exact alphabet threshold for non-overlapping codes
 
-[Threshold paper (PDF)](threshold.pdf) · [Length seven (PDF)](length-seven/length-seven.pdf) · [Length eight (PDF)](length-eight/length-eight.pdf) · [日本語](README.ja.md)
+[Threshold paper (PDF)](threshold.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24690071) · [Length seven (PDF)](length-seven/length-seven.pdf) · [Length eight (PDF)](length-eight/length-eight.pdf) · [日本語](README.ja.md)
 
 How large must the alphabet be before an elementary code is always optimal? Split its letters into disjoint sets $I,J$. Take every length-$n$ word consisting of $n-1$ letters of $I$ followed by a letter of $J$. No nonempty proper prefix of one such word can equal a suffix of any other, including itself. The best size obtainable from this construction is $B_n(q)=\max_a a^{n-1}(q-a)$ on a $q$-letter alphabet.
 
