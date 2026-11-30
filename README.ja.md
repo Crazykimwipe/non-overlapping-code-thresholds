@@ -2,6 +2,13 @@
 
 [閾値の論文](threshold.pdf) · [この版の DOI](https://doi.org/10.5281/zenodo.24690071) · [長さ7の独立ノート](length-seven/length-seven.pdf) · [長さ8の独立ノート](length-eight/length-eight.pdf) · [English](README.md)
 
+## 関連論文
+
+- [全語長での漸近構成](https://github.com/Crazykimwipe/non-overlapping-codes/blob/main/README.ja.md) · [版別 DOI](https://doi.org/10.5281/zenodo.24690063). 十分大きいすべての語長で、最適な先頭定数を達成する非重複符号を構成します。
+- [正の対数補正](https://github.com/Crazykimwipe/non-overlapping-codes-second-order/blob/main/README.ja.md) · [版別 DOI](https://doi.org/10.5281/zenodo.24690069). アルファベットを固定し、極限密度に対して正の対数補正をもつ符号を構成します。
+
+## 概要
+
 使う文字を二つの集合 $I,J$ に分けます。先頭から $n-1$ 文字を $I$ から、最後の1文字を $J$ から取ると、ある符号語の先頭部分が、どの符号語の末尾部分とも一致しません。この単純な作り方で、可能な符号語数の最大にいつ届くでしょうか。
 
 Chee は、符号長 $n$ を固定すれば文字の種類を増やすと必ず届くと証明し、「何文字から先なら毎回届くか」を問いとして残しました。この最小値を $q_0(n)$ と書きます。Wu–Peng は $q_0(n)=n^2/2+O(n)$ を示し、大きな反例を具体的に与えました。今回、**すべての符号長**で答えを決定しました。

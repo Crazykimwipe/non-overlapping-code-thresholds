@@ -2,6 +2,13 @@
 
 [Threshold paper (PDF)](threshold.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24690071) · [Length seven (PDF)](length-seven/length-seven.pdf) · [Length eight (PDF)](length-eight/length-eight.pdf) · [日本語](README.ja.md)
 
+## Companion papers
+
+- [All-length construction](https://github.com/Crazykimwipe/non-overlapping-codes) · [Version DOI](https://doi.org/10.5281/zenodo.24690063). Constructs non-overlapping codes that attain the sharp leading constant at every sufficiently large word length.
+- [Positive logarithmic correction](https://github.com/Crazykimwipe/non-overlapping-codes-second-order) · [Version DOI](https://doi.org/10.5281/zenodo.24690069). Gives an explicit construction with a positive logarithmic correction to the limiting density for fixed alphabets.
+
+## Overview
+
 How large must the alphabet be before an elementary code is always optimal? Split its letters into disjoint sets $I,J$. Take every length-$n$ word consisting of $n-1$ letters of $I$ followed by a letter of $J$. No nonempty proper prefix of one such word can equal a suffix of any other, including itself. The best size obtainable from this construction is $B_n(q)=\max_a a^{n-1}(q-a)$ on a $q$-letter alphabet.
 
 Let $q_0(n)$ be the smallest threshold for which every $q\ge q_0(n)$ admits a maximum non-overlapping code of this form. Chee proved existence and asked for the least threshold at each length. Wu and Peng obtained $q_0(n)=n^2/2+O(n)$ and exhibited a large exception. We determine the threshold at **every length**:
