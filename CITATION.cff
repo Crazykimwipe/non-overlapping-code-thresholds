@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the archived release of the threshold theorem and finite notes."
+title: "The exact alphabet threshold for non-overlapping codes"
+authors:
+  - family-names: Yoshida
+    given-names: Naoki
+    affiliation: "Independent researcher"
+version: 1.0.0
+date-released: 2026-12-01
+repository-code: "https://github.com/Crazykimwipe/non-overlapping-code-thresholds"

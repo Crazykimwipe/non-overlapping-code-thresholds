@@ -1,0 +1,11 @@
+{
+  "title": "The exact alphabet threshold for non-overlapping codes",
+  "description": "Research preprint resolving the least-alphabet-threshold question for every word length n of at least 2. The threshold is 2 for lengths 2 through 4 and (n-1)(floor(n/2)-1) for every n of at least 5. The archive includes exact rational certificates and two standalone notes determining maximum sizes for every alphabet at lengths seven and eight.",
+  "creators": [{"name": "Yoshida, Naoki", "affiliation": "Independent researcher"}],
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": ["non-overlapping codes", "cross-bifix-free codes", "alphabet threshold", "extremal combinatorics", "exact enumeration"]
+}

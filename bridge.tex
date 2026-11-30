@@ -1,0 +1,136 @@
+\section{The remaining lengths}\label{sec:bridge}
+
+We certify all alphabets for $5\le n<200$ by bounding the first
+partition and extending each bound along a whole residue class. Set
+\[
+ c=1-1/n,\qquad m=1/(n-1),\qquad s=\lfloor qc\rfloor,\qquad
+ M_0=B_n(q)/q^n,\qquad \delta=\beta(c)-M_0 .
+\]
+Unimodality gives $B_n(q)$ by comparing the two integer splits $s,s+1$.
+If $q$ is exceptional, Lemma~\ref{lem:local}'s root and incidence
+inequalities, which hold at each finite length, apply. Orient the
+partition by its endpoint as in that proof. Since
+$m<\lambda<1-m$, $M\ge M_0$, and $D\le\delta$,
+\[
+ M-F\ \ge\ E:=M_0-\frac{8\delta}{m(1-m)}.
+\]
+Whenever $E>0$, this bound restricts the first partition.
+
+We have $t\ge s/q$. Indeed $s/q\le c$ and
+$\beta(t)\ge M\ge M_0\ge\beta(s/q)$, while $\beta$ increases on
+$[0,c]$. Integrating $\beta'(x)=n x^{n-2}(c-x)$ between $c$ and $t$
+thus gives $\beta(c)-\beta(t)\ge n(s/q)^{n-2}(c-t)^2/2$.
+Together with $D\ge E(t-\lambda)$ this yields
+\[
+ \delta\ \ge\ \frac{n(s/q)^{n-2}}2(c-t)^2+E(t-\lambda).
+\]
+Minimizing the right side over real $t$ and writing $b=q(1-\lambda)$
+gives the necessary condition
+\begin{equation}\label{eq:bridge}
+ \frac q{n-1}<b\le q\left(\frac1n+\frac{\delta}{E}
+                         +\frac{E}{2n(s/q)^{n-2}}\right).
+\end{equation}
+The strict lower bound follows from the skew-partition test in either
+orientation. The smaller of the two integer parts still satisfies the
+upper bound on $b$. By reversal we can use this smaller part as $b$
+and preserve the code size. Thus $b\le\lfloor q/2\rfloor$ can also
+be imposed. When $E\le0$ we retain just this last restriction and the
+strict lower bound.
+
+Now increase $q$ by multiples of $n$. The fractional part of $qc$ is
+fixed, $s/q$ increases toward $c$, and $(s+1)/q$ decreases toward $c$.
+Consequently $M_0$ is nondecreasing, $\delta$ is nonincreasing, and
+$E=\beta(c)-(1+8/(m(1-m)))\delta$ is nondecreasing. Since
+$E\le\beta(c)$, the test
+\begin{equation}\label{eq:tail}
+ E>0,\qquad
+ \frac{\delta}{E}+\frac{\beta(c)}{2n(s/q)^{n-2}}\le\frac1{n(n-1)}
+\end{equation}
+excludes every $q+jn$ for $j\ge0$ because the upper bound in
+\eqref{eq:bridge} would be at most its strict lower bound.
+If $n\mid q$, the rounded maximum already equals $\beta(c)$, so this
+entire residue is excluded directly.
+
+For each $5\le n<200$ the calculation starts at
+$T=(n-1)(\lfloor n/2\rfloor-1)$ and at the following $n-1$ alphabet
+sizes, one per residue. The pseudocode uses rational arithmetic. All
+lower witnesses at $q=T-1$ are checked by the two-term recurrence in
+Section~4.
+\begin{quote}\small\ttfamily
+for start = T,...,T+n-1:\\
+\hspace*{1em}q = start\\
+\hspace*{1em}while n does not divide q:\\
+\hspace*{2em}calculate s, M\_0, delta and E\\
+\hspace*{2em}if the tail test (above) holds: break\\
+\hspace*{2em}for q/(n-1) < b <= floor(q/2), imposing (if E>0) the root cap:\\
+\hspace*{3em}(a,d) = (q-b, (n-1)*b-q)\\
+\hspace*{3em}if n <= 7: check the short maximum below and continue\\
+\hspace*{3em}verify 0 < d <= b and a >= (n-3)*b\\
+\hspace*{3em}verify 2*(n-3)*(n*b-2*d)*(B\_n(q)-b*a\^{}(n-1))\\
+\hspace*{5em}>= a\^{}(n-1)*d\^{}2\\
+\hspace*{2em}q = q+n
+\end{quote}
+The last comparison applies \eqref{eq:gain}. The condition $a\ge(n-3)b$
+makes the reduction to a single two-letter parameter valid at each of
+the indicated splits. The 195 lengths require 19,890 infinite residue
+tails, and 1,293 individual alphabets precede those tails. At most two
+increments by $n$ occur in any residue before the tail test succeeds.
+For $n\ge8$ the only residual triples $(n,q,b)$ are
+\[
+ (9,31,4),\ (11,49,5),\ (13,71,6),\ (15,97,7),\
+ (17,127,8),\ (19,161,9),\ (21,199,10),\ (23,241,11).
+\]
+Each has $d=1$ and passes the displayed integer inequality.
+
+For $n=5,6,7$ there are respectively five, seven and eight surviving
+first splits. Their alphabet sizes are $\{4,7,8\}$, $\{10,15\}$ and
+$\{12,17,18\}$. For each split, iterate over $0\le x=\ell_2\le ab$,
+write $y=ab-x$, $z=ay+bx$, and iterate over $0\le u=\ell_3\le z$.
+Put $v=z-u$, $W=av+bu+xy$, $J=xv+yu$ and $T'=\max(a^2+x,ab+y)$.
+Then $W=w_4$. After optimizing the higher levels, the exact scores
+for fixed $a,b,x,u$ are
+\[
+\begin{array}{c|l}
+n&\text{size}\\ \hline
+5&aW+J\\
+6&T'W+aJ+uv\\
+7&\max\{a(T'+x)+u,bT'+ay+v\}\,W+(T'x+au)v+T'yu .
+\end{array}
+\]
+To see this, the last split contributes $a r_{n-1}+b\ell_{n-1}$,
+so it can be placed on the right. In the length-five recurrence this
+already gives the first row. For lengths six and seven, substituting
+$r_{n-1}=w_{n-1}$ makes the coefficients of $r_{n-2},\ell_{n-2}$
+equal to $a^2+x,ab+y$, respectively. Assign this level to the side
+with larger coefficient and substitute its width. This gives the second
+row for length six. At length seven the remaining coefficients of
+$r_4,\ell_4$ are $a(T'+x)+u,bT'+ay+v$, giving the third row.
+In all twenty first splits, the largest score over the indicated ranges
+for $x$ and $u$ is at most $B_n(q)$.
+This rules out any exception at $q\ge T$. At $q=T-1$ the stated
+recurrence for the one-pair witness gives a strict improvement over
+$B_n(q)$ for all 195 lengths. These checks also recover at threshold
+level the complete results for lengths five and six in \cite{wp}.
+
+\paragraph{Lengths two through four.}
+These previously determined cases \cite{blackburn,smm} have elementary
+proofs in the same notation. Take $a\ge b$ by reversal. At length two
+the size is $ab$, and at length three the maximum at this split is
+$a^2b$, obtained by assigning all of level two to the right.
+At length four put $x=\ell_2$. Maximizing over the third split gives
+\[
+ a^3b+a(2b-a)x-x^2,\qquad 0\le x\le ab .
+\]
+For $a\ge 2b$ the maximum is $a^3b$. For $b\le a\le 2b$ the real
+quadratic maximum is bounded by $a^2(a^2+4b^2)/4$. In terms of
+$t=a/q$ this upper bound divided by $q^4$ has derivative
+$t(5t^2-6t+2)>0$, and its value at $t=2/3$ is $8/81$.
+Except when $q=2$ or $q=5$, $\lceil2q/3\rceil$ belongs to
+$[2q/3,3q/4]$, as one checks in the three residue classes modulo
+three. The function $s^3(q-s)$ increases on this interval, so the
+corresponding integer split already gives at least $8q^4/81$.
+For $q=2$ the integer maximum at $(a,b)=(1,1)$ is $1$. For $q=5$
+the only split with $b\le a\le2b$ is $(3,2)$, whose upper bound
+$225/4$ is below the $64$ words of the split $(4,1)$.
+Thus $q_0(n)=2$ at these three lengths, completing the proof of
+Theorem~\ref{thm:main}. \hfill$\square$

@@ -1,0 +1,28 @@
+name: Verify threshold identities and finite maxima
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  general:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          python3 check_threshold.py
+          python3 verify_bridge.py
+          python3 independent/finite_bridge.py
+          python3 independent/residue_check.py
+  seven:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          python3 length-seven/verify.py
+          python3 length-seven/exhaustive.py
+  eight:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          python3 length-eight/verify.py
+          python3 length-eight/crosscheck.py

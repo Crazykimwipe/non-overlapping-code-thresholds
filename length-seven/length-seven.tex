@@ -1,0 +1,242 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=0.95in,vmargin=0.9in]{geometry}
+\usepackage[hidelinks,pdfauthor={Naoki Yoshida},pdftitle={The maximum size of a non-overlapping code of length seven}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{The maximum size of a non-overlapping code of length seven}
+\author{Naoki Yoshida\\\normalsize Independent researcher}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximum size of a non-overlapping code of length seven
+over an alphabet of any size $q\ge2$. A code consisting of six symbols
+from one part of the alphabet followed by a symbol from its complement
+is optimal for every $q\ge12$ and for $6\le q\le9$. We give the six
+exceptional maxima and partitions attaining them. At length seven,
+successive optimization over the last three levels of the nested
+partition construction leaves two concave quadratics in a single
+integer. This gives an exact finite calculation when combined with
+the alphabet bound of Wu and Peng.
+\end{abstract}
+
+\section{The alphabet threshold}
+Let $\Sigma$ be an alphabet of size $q\ge2$. A code
+$C\subseteq\Sigma^n$ is \emph{non-overlapping} if no nonempty proper
+prefix of a word in $C$ equals a suffix of a word in $C$. Both words
+in this condition may be the same. Write $S_n(q)$ for the largest
+cardinality of such a code. A partition $\Sigma=I\sqcup J$ gives the
+code $I^{n-1}J$, whose nonempty proper prefixes end in $I$ and
+whose nonempty suffixes end in $J$. The best lower bound from this
+construction is
+\[
+ B_n(q)=\max_{1\le a<q} a^{n-1}(q-a).
+\]
+Chee proved that for each fixed $n$ this bound is exact for all
+sufficiently large $q$, and asked for both the exceptions $(q,n)$
+and the least integer $q_0(n)\ge2$ for which equality holds at
+every $q\ge q_0(n)$ \cite[Section IV]{chee}. Wu and Peng
+obtained $q_0(n)\le4n(n-1)$ for $n\ge3$ and determined the maxima at
+lengths five and six \cite[Theorems 1--3]{wu}. At length seven the real
+function $a^6(q-a)$ increases up to $6q/7$ and then decreases, so
+evaluating $B_7(q)$ requires only the adjacent integers that lie in
+$[1,q-1]$.
+
+\begin{theorem}\label{thm:seven}
+For every $q\ge2$, $S_7(q)=B_7(q)$ except at the six alphabet sizes
+listed below. In particular, $q_0(7)=12$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $B_7(q)$ & $S_7(q)$ & $(\ell_1,\ell_2,\ell_3,\ell_4,\ell_5,\ell_6)$\\
+\midrule
+ 2 &         1 &         5 & $(1,0,1,0,2,0)$\\
+ 3 &        64 &        99 & $(2,1,0,0,0,0)$\\
+ 4 &       729 &       829 & $(3,1,0,0,0,0)$\\
+ 5 &     4,096 &     4,181 & $(4,1,0,0,0,0)$\\
+10 &   531,441 &   536,750 & $(8,3,0,0,0,0)$\\
+11 & 1,062,882 & 1,068,028 & $(9,2,0,0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final column gives the six left-part sizes of a partition attaining
+each maximum. The computations of Stanovnik, Mo\v{s}kon and
+Mraz already give $S_7(q)$ for $2\le q\le6$ \cite[Table 1]{smm}.
+Equality at multiples of seven also follows from Levenshtein's bound
+$S_7(q)\le 6^6q^7/7^7$ \cite{levenshtein} by choosing
+$|I|=6q/7$. The finite computation below covers every
+alphabet up to the point where Wu and Peng's bound applies.
+
+\section{Optimizing the nested partition}
+The characterization of maximal non-overlapping codes by Stanovnik,
+Mo\v{s}kon and Mraz \cite[Theorems 3 and 6, Proposition 7]{smm}
+turns the problem into integer optimization. Starting with
+$W_1=\Sigma$, split $W_i=L_i\sqcup R_i$ for $1\le i<7$ and define
+\[
+ W_i=\bigsqcup_{j=1}^{i-1}L_jR_{i-j}\qquad(2\le i\le7),
+\]
+where the product denotes concatenation. Each word of $W_i$ has a
+unique splitting point in this union. Every such $W_7$ is
+non-overlapping and every maximum code is of this form, since a
+maximum code is maximal under inclusion. Thus for
+$w_i=|W_i|$, $\ell_i=|L_i|$ and $r_i=|R_i|$ we have
+\begin{equation}\label{eq:partition}
+ w_1=q,\qquad r_i=w_i-\ell_i\quad(0\le\ell_i\le w_i,\ i<7),
+ \qquad w_i=\sum_{j=1}^{i-1}\ell_j r_{i-j}\quad(2\le i\le7).
+\end{equation}
+Conversely, each sequence of integer splits satisfying
+\eqref{eq:partition} can be realized by taking any $\ell_i$ members of
+the already constructed $W_i$ for $L_i$. We may exchange the two
+sides by reversing all words. It therefore suffices to consider
+$a=\ell_1\ge b=r_1>0$, since an empty side gives an empty code.
+
+There are $ab$ words at level two. Fix $x=\ell_2$ and put
+$y=ab-x=r_2$. Level three then has $z=ay+bx$ words. For
+$u=\ell_3$ we have $r_3=z-u$, and the three terms at level four give
+\begin{equation}\label{eq:four}
+ w_4=a(z-u)+xy+bu=K+du,\qquad K=az+xy,\quad d=b-a .
+\end{equation}
+Fix $a,x,u$ for the moment. In the objective $w_7$, the level-six
+split occurs only in $a r_6+b\ell_6$. Since $a\ge b$, we may put
+$\ell_6=0$ and $r_6=w_6$. Substituting the expression for $w_6$ from
+\eqref{eq:partition} gives
+\begin{align*}
+ w_7={}&(a^2+x)r_5+(ab+y)\ell_5\\
+       &+(ax+u)r_4+(ay+z-u)\ell_4+au(z-u).
+\end{align*}
+For either choice of level four, $w_5$ is already determined. The
+first line is maximized by putting all $w_5$ words on the side with
+larger coefficient. Set $T=\max\{a^2+x,ab+y\}$ and substitute
+$Tw_5$, where
+$w_5=a r_4+b\ell_4+x(z-u)+uy$. After collecting the terms in $r_4$
+and $\ell_4$ the objective becomes
+\[
+ (a(T+x)+u)r_4+(bT+ay+z-u)\ell_4+H(u),\qquad
+ H(u)=(Tx+au)(z-u)+Tuy .
+\]
+The dependence on the level-four split is again linear. Putting all
+$w_4$ words on the right or all on the left yields, respectively,
+the two possibilities
+\begin{equation}\label{eq:quadratic}
+\begin{split}
+ F_+(u)&=(a(T+x)+u)(K+du)+H(u),\\
+ F_-(u)&=(bT+ay+z-u)(K+du)+H(u).
+\end{split}
+\end{equation}
+All three endpoint choices select actual subsets. Consequently the
+best size at fixed $a,x$ is the larger of the two maxima in
+\eqref{eq:quadratic} over the integers $0\le u\le z$.
+
+To compute these maxima, write either expression as
+$F(u)=(P+su)(K+du)+H(u)$, with $s=1$ or $-1$ as appropriate.
+Its quadratic coefficient is $-A$, where $A=a-sd$ equals $2a-b$
+on the right and $b$ on the left. Both are positive. If
+$F(u)=-Au^2+Bu+C$, completing the square shows that a nearest
+integer to $B/(2A)$ maximizes $F$ on the integers. Since
+$F(1)-F(0)=B-A$, a maximizing integer in the feasible interval is
+\begin{equation}\label{eq:vertex}
+ u_*=\min\left\{z,\max\left\{0,
+       \left\lfloor\frac{F(1)-F(0)+2A}{2A}\right\rfloor\right\}\right\}.
+\end{equation}
+This formula also chooses a maximizer when the vertex is a half integer.
+
+\section{The finite calculation}
+Wu and Peng's Theorem~1 gives $S_7(q)=B_7(q)$ for every $q\ge168$.
+For $2\le q\le167$, enumerate all integers
+$\lceil q/2\rceil\le a<q$ and $0\le x\le a(q-a)$, and evaluate
+\eqref{eq:quadratic} at the two values prescribed by
+\eqref{eq:vertex}.
+
+The witnesses in Theorem~\ref{thm:seven} can be checked directly by
+\eqref{eq:partition}. For example, the last row has
+$(a,b,x)=(9,2,2)$ and all later $\ell_i$ vanish. Starting from
+$r_1=2$, $r_2=16$, the recurrence
+$r_i=9r_{i-1}+2r_{i-2}$ for $3\le i\le6$ gives
+$148,1{,}364,12{,}572,115{,}876$, so that
+$w_7=9\cdot115{,}876+2\cdot12{,}572=1{,}068{,}028$.
+
+The following Python~3 code is the complete finite computation.
+All its operations on code sizes and vertices are integer operations.
+
+\noindent\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+def maximum(q):
+    best, pairs = 0, 0
+    for a in range((q + 1) // 2, q):
+        b = q - a
+        for x in range(a*b + 1):
+            pairs += 1
+            y = a*b - x
+            z = a*y + b*x
+            K, d = a*z + x*y, b - a
+            T = max(a*a + x, a*b + y)
+            for P, s in ((a*(T + x), 1), (b*T + a*y + z, -1)):
+                A = a - s*d
+                f0 = P*K + T*x*z
+                f1 = (P + s)*(K + d) + (T*x + a)*(z - 1) + T*y
+                u = min(z, max(0, (f1 - f0 + 2*A) // (2*A)))
+                f = (P + s*u)*(K + d*u) + (T*x + a*u)*(z - u) + T*u*y
+                best = max(best, f)
+    return best, pairs
+
+exceptions, total = {}, 0
+for q in range(2, 168):
+    best, pairs = maximum(q)
+    total += pairs
+    baseline = max(a**6 * (q-a) for a in range(1, q))
+    assert best >= baseline
+    if best > baseline:
+        exceptions[q] = best
+assert total == 16_501_562
+assert exceptions == {2: 5, 3: 99, 4: 829, 5: 4181,
+                      10: 536750, 11: 1068028}
+print(total, exceptions)
+\end{verbatim}
+\end{minipage}
+
+The first output is $16{,}501{,}562$, the number of pairs $(a,x)$
+over all 166 alphabet sizes. The second output, in increasing order
+of $q$, is
+\[
+ (2,5),\ (3,99),\ (4,829),\ (5,4{,}181),\
+ (10,536{,}750),\ (11,1{,}068{,}028).
+\]
+Since $11$ is the last exception, the asserted threshold follows.
+
+\section*{Acknowledgments}
+An outline of this result appeared in Section~7 of the earlier
+preprint \cite{earlier}. Naoki Yoshida initiated the project and publishes
+it under the GitHub handle Crazykimwipe. OpenAI Codex developed the mathematical
+argument and verification code and drafted this note.
+
+\begin{thebibliography}{9}\small
+\bibitem{levenshtein}
+V.~I. Levenshtein,
+\href{https://www.mathnet.ru/eng/ppi1773}{Maximum number of words in
+codes without overlaps}, \emph{Problems of Information Transmission}
+\textbf{6} (1970), 355--357.
+\bibitem{smm}
+L. Stanovnik, M. Mo\v{s}kon and M. Mraz,
+In search of maximum non-overlapping codes,
+\emph{Designs, Codes and Cryptography} \textbf{92} (2024), 1299--1326.
+\href{https://doi.org/10.1007/s10623-023-01344-z}{doi:10.1007/s10623-023-01344-z}.
+\bibitem{chee}
+Y.~M. Chee, A proof of Blackburn's conjecture on non-overlapping codes,
+\href{https://arxiv.org/abs/2611.28776v2}{arXiv:2611.28776v2} (2026).
+\bibitem{wu}
+P. Wu and Q. Peng, A quadratic alphabet threshold for non-overlapping
+codes, \href{https://hexagonmath.org/2611.01321v1}{Hexagon preprint
+2611.01321v1}, 29 November 2026. Archived manuscript and proof files,
+\href{https://doi.org/10.5281/zenodo.24590143}{doi:10.5281/zenodo.24590143}.
+\bibitem{earlier}
+Crazykimwipe, Non-overlapping codes attaining the sharp constant at
+every sufficiently large length, version 1.0.0, Section~7 (2026).
+\href{https://doi.org/10.5281/zenodo.24688725}{doi:10.5281/zenodo.24688725}.
+\end{thebibliography}
+\end{document}
